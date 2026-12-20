@@ -1,1 +1,20 @@
-{"name":"anytool","private":true,"type":"module","workspaces":["apps/*"],"scripts":{"dev:convert":"npm run dev -w @anytool/convert","dev:viewer":"npm run dev -w @anytool/viewer","build":"npm run build -w @anytool/convert && npm run build -w @anytool/viewer && node scripts/build-site.js"},"devDependencies":{"playwright":"^1.58.2"}}
+{
+  "name": "anytool",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:convert": "npm run dev -w @anytool/convert",
+    "dev:viewer": "npm run dev -w @anytool/viewer",
+    "build": "npm run build -w @anytool/convert && npm run build -w @anytool/viewer && npm run build -w @anytool/editor && node scripts/build-site.js",
+    "dev:editor": "npm run dev -w @anytool/editor"
+  },
+  "devDependencies": {
+    "playwright": "^1.58.2"
+  },
+  "overrides": {
+    "react-konva": "18.2.16"
+  }
+}

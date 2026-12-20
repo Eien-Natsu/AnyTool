@@ -2,3 +2,5 @@ node_modules/
 dist/
 public/vendor/
 apps/convert/public/vendor/
+
+apps/editor/public/vendor/

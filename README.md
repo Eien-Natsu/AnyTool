@@ -1,13 +1,19 @@
-# Any Convert
+# AnyTool
 
-无需登录的浏览器本地文件转换器。基于 [@hushvert/engine](https://github.com/hushvert/engine) 和它使用的开源转换工具；文件在本机处理，首次使用会下载相应引擎。
+浏览器本地工具集合，无需登录。
 
-当前支持部分图片、音视频、PDF、数据及压缩文件转换，具体转换组合以应用为准。GIF 动画、Office 转 PDF、CAD、字体和电子书等尚未实现，尚未达到 CloudConvert 的完整覆盖。音视频转换和大文件受设备性能、内存和浏览器限制。
+- **AnyConvert**：图片、音视频、PDF、表格等部分格式转换。并未覆盖 CloudConvert 的全部格式；已知缺口见 [覆盖情况](docs/coverage.md)。
+- **AnyViewer**：查看 PDF、DOCX、电子表格、Markdown、代码、图片、音视频和 ZIP 文件列表。代码使用 highlight.js 高亮；媒体元数据由 MediaInfo 和 exifr 读取。媒体播放取决于浏览器支持的编码。DOCX 和表格的显示效果可能与原应用不同。
+
+文件在浏览器中处理，首次使用某些功能时会按需下载相关引擎。查看器不支持的二进制格式会提示无法打开。
+
+## 开发
 
 ```sh
 npm ci
+npm run dev:convert
+npm run dev:viewer
 npm run build
-npm run dev
 ```
 
-生产构建通过 GitHub Actions 部署到 GitHub Pages。`scripts/assets.js` 从依赖中复制运行时资源；请参考上游引擎的第三方许可证及 FFmpeg 许可证。
+`apps/convert` 和 `apps/viewer` 是 npm workspace。推送 main 后 GitHub Actions 构建并部署到 GitHub Pages。
